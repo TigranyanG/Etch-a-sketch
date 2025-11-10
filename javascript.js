@@ -10,3 +10,13 @@ for(let i = 1; i <= 16; i++){
         verticalContainer.appendChild(box);
     }
 }
+
+let boxes = document.querySelectorAll(".box");
+
+boxes.forEach((box)=>{
+    box.addEventListener("mouseenter", ()=>{
+        box.style.backgroundColor = "blue";
+    })
+});
+
+
