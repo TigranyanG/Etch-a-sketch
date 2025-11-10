@@ -1,8 +1,14 @@
+body{
+    display: flex;
+    justify-content: center;
+}
 #container{
     display: flex;
+    width: 960px;
+    height: auto;
     gap: 4px;
-    margin: 0;
-    padding: 0;
+    /* margin: 0;
+    padding: 0; */
     justify-content: center;
 }
 
