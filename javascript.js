@@ -52,8 +52,6 @@ container.addEventListener("mousedown", () => isMouseDown = true);
 
 document.addEventListener("mouseup", () => isMouseDown = false);
 
-
-
 // Change color of boxes when hovering
 
 function startHovering(){
@@ -61,14 +59,10 @@ function startHovering(){
 
     boxes.forEach((box) => {
         box.addEventListener("mouseenter", () => {
-            if (!box.dataset.painted) {
-                box.style.backgroundColor = getRandomHexColor();
-                box.style.opacity = "1";
-                box.dataset.painted = "1";
-            }
-            const current = parseFloat(box.style.opacity || "1");
-            const next = Math.max(0, +(current - 0.1).toFixed(2)); // keep it tidy
-            box.style.opacity = String(next);
+            box.addEventListener("mousedown", () => paint(box));
+            box.addEventListener("mouseenter", () => {
+                if (isMouseDown) paint(box);
+            });
         });
     });
 }
