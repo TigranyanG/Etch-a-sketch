@@ -7,7 +7,6 @@ for(let i = 1; i <= 16; i++){
     for(let k = 1; k <= 16; k++){
         const box = document.createElement("div");
         box.classList.add("box", i, k);
-        box.textContent = i + " " + k;
         verticalContainer.appendChild(box);
     }
 }
