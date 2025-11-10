@@ -5,7 +5,6 @@ function getRandomHexColor(){
     const paddedColor = randomColor.padStart(6, '0'); 
     const finalColor = "#" + paddedColor;
     return finalColor;
-
 }
 
 function getGridSize(){
@@ -47,14 +46,22 @@ function createGrid(gridSize){
 // Change color of boxes when hovering
 
 function startHovering(){
-    let boxes = document.querySelectorAll(".box");
+    const boxes = document.querySelectorAll(".box");
 
-    boxes.forEach((box)=>{
-        box.addEventListener("mouseenter", ()=>{
-            box.style.backgroundColor = getRandomHexColor();
-        })
+    boxes.forEach((box) => {
+        box.addEventListener("mouseenter", () => {
+            if (!box.dataset.painted) {
+                box.style.backgroundColor = getRandomHexColor();
+                box.style.opacity = "1";
+                box.dataset.painted = "1";
+            }
+            const current = parseFloat(box.style.opacity || "1");
+            const next = Math.max(0, +(current - 0.1).toFixed(2)); // keep it tidy
+            box.style.opacity = String(next);
+        });
     });
 }
+
 
 // Implement a button to allow custom size of the grid
 
