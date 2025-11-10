@@ -9,11 +9,23 @@ function getRandomHexColor(){
 }
 
 function getGridSize(){
-    let gridSize = prompt("Please enter the grid size", 16);
-    return gridSize;
+    while(true){
+        let gridSize = Number(prompt("Please enter the grid size(1-100):", 16));
+
+        // handles "cancel"
+        if(gridSize === null){
+            alert("Grid creation canceled.");
+            return null;
+        }
+
+        if(!isNaN(gridSize) && gridSize >= 1 && gridSize <= 100){
+            return gridSize;
+        }
+        alert("Please enter a valid number between 1 and 100.");
+    }
 }
 
-// Set up the the grid of 16x16 by default
+// Set up the grid of 16x16 by default
 
 let defGridSize = 16;
 
