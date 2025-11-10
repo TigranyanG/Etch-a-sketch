@@ -44,6 +44,15 @@ function createGrid(gridSize){
     }
 }
 
+// Track mouse state
+
+let isMouseDown = false;
+
+container.addEventListener("mousedown", () => isMouseDown = true);
+
+document.addEventListener("mouseup", () => isMouseDown = false);
+
+
 
 // Change color of boxes when hovering
 
