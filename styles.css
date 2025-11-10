@@ -4,26 +4,28 @@ body{
     align-items: center;
     gap: 16px;
 }
+
 #container{
     display: flex;
-    width: 960px;
-    height: auto;
-    gap: 4px;
-    /* margin: 0;
-    padding: 0; */
-    justify-content: center;
-}
-
-.box{
-    border: 1px solid rgb(93, 95, 98);
-    background-color: rgb(93, 95, 98);
-    height: 24px;
-    width: 24px;
+    width: 720px;
+    height: 720px;
+    gap: 2px;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: stretch;
 }
 
 .vertical.container{
     display: flex;
     flex-direction: column;
-    justify-content: space-around;
+    flex: 1 1 0;
     gap: 4px;
+}
+
+.box{
+    border: 1px solid rgb(93, 95, 98);
+    background-color: rgb(93, 95, 98);
+    flex: 1 1 0;
+    height: auto;
+    width: auto;
 }
