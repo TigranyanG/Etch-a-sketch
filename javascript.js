@@ -7,15 +7,17 @@ function getRandomHexColor(){
     return finalColor;
 }
 
-function getGridSize(){
+function getGridSize(currentSize){
     while(true){
-        let gridSize = Number(prompt("Please enter the grid size(1-100):", 16));
+        const input = prompt("Please enter the grid size(1-100):", currentSize);
 
         // handles "cancel"
-        if(gridSize === null){
+        if(input === null){
             alert("Grid creation canceled.");
-            return null;
+            return currentSize;
         }
+
+        const gridSize = Number(input);
 
         if(!isNaN(gridSize) && gridSize >= 1 && gridSize <= 100){
             return gridSize;
@@ -26,7 +28,7 @@ function getGridSize(){
 
 // Set up the grid of 16x16 by default
 
-let defGridSize = 16;
+let currentGridSize = 16;
 
 function createGrid(gridSize){
     container.textContent = "";
@@ -67,12 +69,12 @@ function startHovering(){
 
 const btnGrid = document.querySelector("#btnGrid");
 btnGrid.addEventListener("click", ()=>{
-    let newGrid = getGridSize();
-    createGrid(newGrid);
+    currentGridSize = getGridSize(currentGridSize);
+    createGrid(currentGridSize);
     startHovering();
 });
 
 // Start the webpage
 
-createGrid(defGridSize);
+createGrid(currentGridSize);
 startHovering();
