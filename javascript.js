@@ -64,6 +64,21 @@ function startHovering(){
     });
 }
 
+// Implement paint box function
+
+function paint(box) {
+    if (!box.dataset.painted) {
+        box.style.backgroundColor = getRandomHexColor();
+        box.style.opacity = "1";
+        box.dataset.painted = "1";
+    }
+
+    const current = parseFloat(box.style.opacity || "1");
+    const next = Math.max(0, +(current - 0.1).toFixed(2));
+    box.style.opacity = String(next);
+}
+
+
 
 // Implement a button to allow custom size of the grid
 
