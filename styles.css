@@ -35,7 +35,13 @@ body{
 #btnGrid{
     border-radius: 16px;
     border-color: bisque;
-    color: grey;
+    color: rgb(87, 79, 79);
     height: 36px;
     width: auto;
+}
+
+#header{
+    margin: 0px;
+    padding: 0px;
+    color:rgb(169, 57, 57);
 }
